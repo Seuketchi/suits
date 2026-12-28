@@ -160,6 +160,30 @@ describe("rachel", () => {
     });
   });
 
+  describe("evidence first, on a bug", () => {
+    test("she reads the logs, traces and metrics before framing a cause, and cites each as ran", () => {
+      const onBug = section(skill, "On a bug");
+      assert.match(onBug, /\*\*Evidence first\.\*\* Before she frames a cause/);
+      assert.match(onBug, /logs, traces and metrics/);
+      assert.match(onBug, /cited as `ran`: the source, the query and the time range/);
+      assert.match(onBug, /A cause with a log line, a trace or a reproduction behind it is found; one without is inferred/);
+    });
+    test("she reproduces on staging with test-kitchen only when a run settles it within minutes", () => {
+      assert.match(section(skill, "When to call"), /^\| `\/suits:test-kitchen` \| a bug's cause can be settled by running it on staging or a test device within minutes\. Never production/m);
+    });
+    test("production is read, never touched, and secrets and personal data are masked in what she quotes", () => {
+      const rule9 = section(skill, "Hard rules").match(/^9\. [^\n]*/m)?.[0] ?? "";
+      assert.match(rule9, /Production is read, never touched/);
+      assert.match(rule9, /masked/);
+    });
+    test("an observability server is queried read-only, with the query and time range cited", () => {
+      assert.match(section(skill, "If a server is connected"), /observability server[^\n]*read-only[^\n]*query and the time range/);
+    });
+    test("the main cause names its evidence in the hand-over", () => {
+      assert.match(section(skill, "Hand over"), /The main cause names its evidence/);
+    });
+  });
+
   test("she edits nothing", () => {
     assert.match(skill, /\*\*Edit nothing\.\*\*/);
   });

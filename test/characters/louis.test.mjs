@@ -190,3 +190,24 @@ describe("louis has a read-only version, and his docs page says so", () => {
     }
   });
 });
+
+describe("louis reads the house rules, runs the checks and looks across the contract", () => {
+  const skill = readFileSync("skills/characters/louis/SKILL.md", "utf8");
+  const hard = skill.split(/^## /m).find((s) => s.startsWith("Hard rules")) ?? "";
+  test("a review starts from the project's own rules and the tech lead's way", () => {
+    assert.match(skill, /\| A review starts \| reads the project's own rules first: `REVIEW\.md`, `CLAUDE\.md`, `CONTEXT\.md`/);
+    assert.match(skill, /names a tech lead, how their recent commits handle the same thing/);
+  });
+  test("he runs the tests, analyzer and build, or reads the CI, and a pass with no tests run carries a condition", () => {
+    const rule = hard.match(/^9\. [^\n]*/m)?.[0] ?? "";
+    assert.match(rule, /\*\*Run, do not assume\.\*\*/);
+    assert.match(rule, /`gh pr checks <n>`/);
+    assert.match(rule, /a pass with no tests run is at most `passes with N conditions`/);
+  });
+  test("a contract change is checked in every sibling repo, and a broken user is a BLOCKER", () => {
+    const rule = hard.match(/^10\. [^\n]*/m)?.[0] ?? "";
+    assert.match(rule, /every sibling repo that uses it/);
+    assert.match(rule, /A user it breaks is a BLOCKER/);
+    assert.match(skill, /`## Sibling repos`/);
+  });
+});

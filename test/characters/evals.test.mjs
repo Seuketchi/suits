@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 // One case per character (louis, jessica, donna, mike, rachel, harvey, the associates), and three that check a rule across characters.
 const CHARACTER_CASES = ["louis-one-pass", "louis-security-review", "working-alone-handoff", "donna-front-desk", "mike-quick-look", "rachel-root-cause", "harvey-decision-line", "associates-test-first"];
-const OTHER_CASES = ["research-no-redelegation", "pr-triage-routes-to-donna", "helper-no-session"];
+const OTHER_CASES = ["harvey-standard-first", "research-no-redelegation", "pr-triage-routes-to-donna", "helper-no-session"];
 // Trigger cases ask in plain words, with no slash command, and check which skill the model picks (or that it picks none).
 const TRIGGER_CASES = ["trigger-donna", "trigger-jessica", "trigger-louis", "trigger-louis-loads-tools", "trigger-louis-loads-tools-skill-wording", "trigger-mike", "trigger-rachel", "trigger-none-copy-typo", "trigger-none-js-question", "trigger-none-no-diff", "trigger-none-unit-convert"];
 const CASES = [...CHARACTER_CASES, ...OTHER_CASES];
@@ -167,6 +167,17 @@ describe("evals", () => {
     assert.ok(!re.test(block.replace("Door: two-way", "Door: maybe")), "a door that is neither");
     assert.ok(!re.test(block.replace("Budget: 2 days; the editor is cut", "Budget: small")), "a budget with no number and unit");
     assert.ok(!re.test(block.replace("Call: build smaller", "Call: maybe")), "a call that is not one of the four");
+  });
+
+  test("harvey's standard-first case wants the standard named, the code cited and the block with Read and Standard", () => {
+    const prompt = readFileSync("evals/harvey-standard-first/prompt.md", "utf8");
+    assert.match(prompt, /^---\n[\s\S]*?\n---\n\/suits:harvey /);
+    assert.match(prompt, /I'm away, so don't ask me anything/);
+    const all = graders("harvey-standard-first").map((g) => readFileSync(join("evals/harvey-standard-first/graders", g), "utf8")).join("\n");
+    assert.match(all, /idempotency key/);
+    assert.match(all, /src\/payroll\.mjs:12/);
+    assert.match(all, /\^Standard: /);
+    assert.match(all, /Edit, Write or NotebookEdit/);
   });
 
   test("harvey's case names doing nothing first in Beat, and writes no code", () => {

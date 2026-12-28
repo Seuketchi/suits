@@ -36,7 +36,16 @@ function engine(on: any, env: Record<string, string>, failsOnce: { toast?: true;
 }
 
 const COMPOSE = { model: 'm', promptModel: 'm', surfaces: [], tools: [], outputStyle: null, traits: [] } as const
-const SPAWN = { prompt: 'review this in parallel', description: 'review', subagentType: 'general-purpose' }
+const SPAWN = {
+  tool_use_id: 'toolu_1',
+  prompt: 'review this in parallel',
+  description: 'review',
+  subagentType: 'general-purpose',
+  provider: { plugin: 'engine', tier: 'core' },
+  parentModel: 'm',
+  background: false,
+  fork: false,
+} as const
 const PLUGIN_PATH = (skill: string, pluginName?: string) => ({
   skill,
   text: 'body',

@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-When someone asks to pitch, outline a pitch, prepare a demo day presentation, or review a pitch's structure. Harvey uses it to set the structure; donna builds the deck from it.
+When someone asks to pitch, outline a pitch, prepare a demo day presentation, or review a pitch's structure. Donna uses it to draft the structure with the owner, then builds the deck from it.
 
 ## Common questions
 

@@ -12,7 +12,7 @@ You decide what gets built, what it costs and what you tell investors. You have 
 | --- | --- | --- | --- |
 | Decide whether to build a feature, and at what size | harvey, with `/suits:senior` and `/suits:grilling` | `/suits:harvey Should we build in-app invoicing this quarter? Budget is three weeks.` | A decision line (build, build smaller, not now or no), the one reason, and what is still yours to decide |
 | Turn a decided feature into a plan | jessica, with `/suits:to-spec` and `/suits:to-tickets` | `/suits:jessica Plan the invoicing feature from harvey's call.` | A spec drafted in chat, then tickets with blockers and owned files, shown for approval before anything is published |
-| Prepare a pitch or a deal | harvey, with `/suits:pitching` or `/suits:negotiation-prep`; donna builds the deck with `/suits:slides` | `/suits:harvey Structure a seed pitch for two investors who know payments.` | A pitch structure for that audience, or a negotiation as five rows; then a PDF deck from donna |
+| Prepare a pitch or a deal | donna, with `/suits:pitching` or `/suits:negotiation-prep`, then `/suits:slides` for the deck | `/suits:donna Structure a seed pitch for two investors who know payments.` | A pitch structure for that audience, or a negotiation as five rows; then a PDF deck from donna |
 | Check amounts before release | louis, with `/suits:money-check` | `/suits:louis Check this diff for fees and rounding.` | A verdict, then each of ten money items answered with a `file:line` |
 
 ## What comes back

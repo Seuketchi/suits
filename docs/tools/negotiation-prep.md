@@ -4,12 +4,12 @@
 
 ## When to reach for it
 
-When a negotiation is the task: a vendor price, a contract term, a partnership. Harvey calls it only then, and hands the block to the owner. A pitch uses `pitching` instead, and a plain decision about whether to build uses neither.
+When a negotiation is the task: a vendor price, a contract term, a partnership. Donna calls it only then, and hands the block to the owner. A pitch uses `pitching` instead, and a plain decision about whether to build uses neither.
 
 ## Common questions
 
 **Does it run the negotiation or write to the other side?**
-No. It prepares the ground. The owner decides what is offered, and anything above harvey's authority goes to the owner first.
+No. It prepares the ground. The owner decides what is offered, and anything above the authority the owner set goes to the owner first.
 
 **What if we do not know the other side's alternative?**
 It is written as a guess and marked as one. We never state an alternative we do not have.

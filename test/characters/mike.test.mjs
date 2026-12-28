@@ -98,5 +98,16 @@ describe("mike", () => {
       assert.match(q, /searched the tree at that commit by content, so a renamed file would still match; history was not followed/);
       assert.match(q, /nothing outside those paths was searched/);
     });
+    test("who else uses it searches every sibling repo the project names, and the wiring a text search misses", () => {
+      const q = quick();
+      assert.match(q, /`## Sibling repos`/);
+      assert.match(q, /endpoint path or operation name/);
+      assert.match(q, /dependency-injection registrations, routes and config/);
+      assert.match(q, /per repo \(or `no sibling repos named`\)/);
+    });
+  });
+  test("walks a flow end to end on request, following the contract into another repo", () => {
+    assert.match(skill, /\| How does this flow work, end to end\? \|/);
+    assert.match(skill, /follows the contract \(the endpoint path or operation name\) into that repo/);
   });
 });

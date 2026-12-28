@@ -55,7 +55,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     expect(tools).toEqual(['suits_checklist'])
     expect(opened).toEqual([])
 
-    const out = await $.command.run({ command: 'suits-checklist' })
+    const out = await $.command.run({ command: 'suits-checklist', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
     expect(opened).toEqual([PANE_ID])
     expect(out.text).toMatch(/Checklist pane opened/)
@@ -109,7 +109,7 @@ test('the command gives the reason when the pane cannot be shown', async ($, on)
   engine(on, { isPlaced: false, reason: 'the window is 80 columns wide; a pane needs 110' })
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
 
-  const out = await $.command.run({ command: 'suits-checklist' })
+  const out = await $.command.run({ command: 'suits-checklist', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
   expect(out.text).toBe('Checklist pane is open but not shown: the window is 80 columns wide; a pane needs 110')
 })

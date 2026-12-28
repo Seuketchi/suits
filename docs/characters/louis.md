@@ -27,7 +27,7 @@ The verdict is what you act on, so it comes first. A done test written in the sa
 Claude Code has a built-in `/code-review`. The prefix picks this one.
 
 **Can another session start a read-only louis?**
-Yes. The plugin ships `agents/louis.md`, a version of louis another session can start by name. Its tool list has no `Edit`, `Write` or `NotebookEdit`, and none that starts a session, so it edits nothing and starts no other session. It runs the `louis` skill in its one-pass mode. `Bash` stays in the list because he needs `git` and `gh` to read, and the list cannot limit `Bash` to reading: a hook in the plugin blocks any `Bash` command that writes, and anything it cannot check as a read (ADR 0009).
+Yes. The plugin ships `agents/louis.md`, a version of louis another session can start by name. Its tool list has no `Edit`, `Write` or `NotebookEdit`, and none that starts a session, so it edits nothing and starts no other session. It runs the `louis` skill in its one-pass mode, on the most capable model (`opus`), because a missed blocker in a money or security review is costly (ADR 0012). `Bash` stays in the list because he needs `git` and `gh` to read, and the list cannot limit `Bash` to reading: a hook in the plugin blocks any `Bash` command that writes, and anything it cannot check as a read (ADR 0009).
 
 **Does he start other sessions to review?**
 No. He runs the review skill in its one-pass mode: Standards, then Spec, both himself, each in its own section. That is also what he does when he works alone, and he reads a pull request with `gh pr diff` or a commit with `git show` without checking a branch out. A hand-off to another character becomes a message to whoever sent the brief, in his hand-over format.
@@ -42,5 +42,8 @@ No. He runs the review skill in its one-pass mode: Standards, then Spec, both hi
 - A diff that touches untrusted input or a trust boundary gets `/suits:security-review`, and a finding in it cites a rule, spec line or CWE id.
 - A diff that touches none of those gets no security pass.
 - He skips the tools that do not apply, without comment.
+- He reads the project's `REVIEW.md`, `CLAUDE.md` and `CONTEXT.md` first, and cites those rules.
+- He runs the tests, analyzer and build, or reads the pull request's CI, and each run is under `Checked:` with its result. A pass with no tests run carries a condition.
+- A change to an API, contract or shared schema is checked in every sibling repo that uses it.
 - He edits nothing he reviews.
 - A merge with resolved conflicts gets one verdict per conflicted file (`both kept`, `ours lost` or `theirs lost`) from `git show --remerge-diff`, and a lost side is a BLOCKER citing its commit.

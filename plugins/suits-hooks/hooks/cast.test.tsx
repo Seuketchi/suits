@@ -76,7 +76,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
 
     expect(seen.opened).toEqual([])
 
-    const out = await $.command.run({ command: 'suits-cast' })
+    const out = await $.command.run({ command: 'suits-cast', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
     expect(seen.opened).toEqual([PANE_ID])
     expect(out.text).toBe('Cast pane opened.')
@@ -152,7 +152,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
 
     await $.tool.call({ tool: 'Skill', skill: 'suits:harvey' })
     await $.tool.call({ tool: 'Skill', skill: 'suits:mike', agentId: 'sub-1' })
-    await $.tool.call({ tool: 'Edit', file_path: '/x', agentId: 'sub-1' })
+    await $.tool.call({ tool: 'Edit', file_path: '/x', old_string: 'a', new_string: 'b', agentId: 'sub-1' })
     await $.tool.call({ tool: 'Read', file_path: '/y', agentId: 'sub-7' })
 
     expect(await text(ui, /mike:/)).toBe('mike: Edit')
@@ -170,7 +170,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     expect(await text(ui, /A-015/)).toBe('A-015 parked Ben Cruz: Book the venue')
 
     seen.file.log = LOG.replace('| open |', '| done |')
-    await $.tool.call({ tool: 'Edit', file_path: LOG_PATH })
+    await $.tool.call({ tool: 'Edit', file_path: LOG_PATH, old_string: 'a', new_string: 'b' })
 
     expect(await text(ui, /parked/)).toBe('2 done, 1 parked')
     expect(await ui.find({ type: 'Text', text: /A-014/ })).toBeUndefined()
@@ -182,10 +182,10 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await start($)
     const before = seen.reads.length
 
-    await $.tool.call({ tool: 'Edit', file_path: '/src/a.ts' })
+    await $.tool.call({ tool: 'Edit', file_path: '/src/a.ts', old_string: 'a', new_string: 'b' })
     expect(seen.reads.length).toBe(before)
 
-    await $.tool.call({ tool: 'Edit', file_path: LOG_PATH })
+    await $.tool.call({ tool: 'Edit', file_path: LOG_PATH, old_string: 'a', new_string: 'b' })
     expect(seen.reads.length).toBe(before + 1)
   })
 
@@ -206,7 +206,7 @@ test('a call the rules hook denies is still denied, and is not put on the board'
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   await $.tool.call({ tool: 'Skill', skill: 'suits:harvey' })
 
-  const out = await $.tool.call({ tool: 'Edit', file_path: '/vault/x' })
+  const out = await $.tool.call({ tool: 'Edit', file_path: '/vault/x', old_string: 'a', new_string: 'b' })
 
   expect(out.deny).toMatch(/no-vault: owners only/)
 

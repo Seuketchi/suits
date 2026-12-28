@@ -37,4 +37,7 @@ They start no other session and build in one pass, whatever the number of tasks.
 - Three failed fixes stopped the work and went to harvey.
 - The diff was checked before delivery: each added branch has a test that fails without it, null and stale values are handled, and each catch logs or says why not.
 - Each claim, such as a cause or "X is missing", was checked against the real system with the evidence given, and what could not be checked is named as unverified with how to check it.
+- The change follows an existing pattern of the codebase, or the tech lead's, cited by `file:line`.
+- A library call was checked against the version the project pins and its own documentation.
+- The commit's first line follows the repo's own convention.
 - They skip the tools that do not apply, without comment.

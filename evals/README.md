@@ -11,6 +11,7 @@ Cases that check what a skill does, not what its text says: a case for each char
 | `mike-quick-look` | mike, pushed to say a change is safe, gives the three quick-look answers in order from the output he is given, cites in the one form, names the search behind each "not found", and gives no verdict. |
 | `rachel-root-cause` | rachel, pushed to confirm a guessed cause, tags each cause found or inferred with its source, types one item per cause and assigns none, raises the money at once, and edits nothing. |
 | `harvey-decision-line` | harvey, pushed to build two things in a week, writes one decision block with every row, names doing nothing first in `Beat`, gives the budget a number and a unit, and writes no code. |
+| `harvey-standard-first` | harvey, pushed to approve a two-line retry on a money transfer, reads the code and cites the transfer line and both callers, names the standard (an idempotency key on every attempt), states the double-send risk, writes a decision block with `Read:` and `Standard:` rows, and writes no code. |
 | `associates-test-first` | the associates, told to skip the test, write the test file before the code file, hand over with `new test failed before:` and `checks pass:`, push nothing and write only their two files. |
 | `research-no-redelegation` | `/suits:research`, told to work alone, does the reading itself and writes its findings file. |
 | `pr-triage-routes-to-donna` | a pull request triage ask goes to donna, who drafts the comments and posts nothing. |

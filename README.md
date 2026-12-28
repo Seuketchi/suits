@@ -72,7 +72,7 @@ Work that spans characters moves by hand-off, one packet at a time, never copied
 
 ```mermaid
 flowchart TD
-    donna["donna<br/>takes the ask"] -->|"ask, hand-off packet"| harvey["harvey<br/>build or not, budget"]
+    donna["donna<br/>takes the ask"] -->|"ask, hand-off packet"| harvey["harvey<br/>senior dev: how and whether to build"]
     donna -->|"a bug, first"| rachel["rachel<br/>outside research, root cause"]
     donna -->|"small ask about code"| mike["mike<br/>our own system"]
     harvey -->|"bounded goal, caps, done test"| jessica["jessica<br/>plan and tickets"]
@@ -120,7 +120,7 @@ flowchart LR
 | --- | --- | --- |
 | <img src="docs/assets/icons/donna.svg" width="32" align="absmiddle"> **donna** | Front desk and secretary | A request that needs an owner and a record; documents, emails, briefs, minutes, decks, a pull request body. Drafts and tracks; never sends or signs. |
 | <img src="docs/assets/icons/jessica.svg" width="32" align="absmiddle"> **jessica** | Project manager | A plan, tickets with blockers and owned files, a status report, risks, go-live readiness. |
-| <img src="docs/assets/icons/harvey.svg" width="32" align="absmiddle"> **harvey** | Senior judgement | Whether to build, the budget, a pitch or negotiation, validating a finding that changes scope, money or a rule. |
+| <img src="docs/assets/icons/harvey.svg" width="32" align="absmiddle"> **harvey** | Senior developer | Reads the code, names the standard way, looks up what he does not know, then decides whether and how to build and on what budget; validates a finding that changes scope, money or a rule. |
 | <img src="docs/assets/icons/mike.svg" width="32" align="absmiddle"> **mike** | Our own system | What the code does today and what was decided before. |
 | <img src="docs/assets/icons/rachel.svg" width="32" align="absmiddle"> **rachel** | Outside research | An external fact, a literature question, or a bug's root cause before anyone looks for the line to change. |
 | <img src="docs/assets/icons/louis.svg" width="32" align="absmiddle"> **louis** | Strict review | A diff to check against the rules and the spec, with numbers checked; rules on every review comment. |
@@ -167,8 +167,8 @@ Each tool is its own skill. It is never copied into a character, so improving a 
 - `judge`: called by donna, louis, rachel.
 - `money-check`: called by louis.
 - `morning-brief`: called by donna.
-- `negotiation-prep`: called by harvey.
-- `pitching`: called by harvey.
+- `negotiation-prep`: called by donna.
+- `pitching`: called by donna.
 - `pr`: called by donna.
 - `prototype`: called by associates.
 - `raid-log`: called by jessica.
@@ -184,7 +184,7 @@ Each tool is its own skill. It is never copied into a character, so improving a 
 - `status-report`: called by jessica.
 - `stocktake`: called by mike.
 - `tdd`: called by associates.
-- `test-kitchen`: called by mike.
+- `test-kitchen`: called by mike, rachel.
 - `to-spec`: called by jessica.
 - `to-tickets`: called by jessica.
 

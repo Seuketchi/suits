@@ -46,6 +46,7 @@ A small ask skips her: a one-line fix or a typo goes from donna to a builder.
 - **Blocked:** a dated blocker waits on someone else.
 - **Parked work is Blocked on the owner:** the owner said they are busy or still handling it, and donna logged it as `parked` with a resurface date. It shows as Blocked on the owner, never late or aged: its age does not run, and it is not chased before the resurface date. Nothing on it starts before that date unless the owner says so, and released by the owner it is open work again.
 - **Replan:** recovery is not possible, and the owner must re-baseline.
+- **State is read from the work, not only the board.** A ticket's state is checked against its pull request (open, in review, merged), its CI (green or red) and its deploy stage (staging, production), with `gh pr view`, `gh pr checks` and the deploy record. Where the board and the work disagree, the work wins, and the status names the board entry to fix.
 - **Every date is labelled** baseline, forecast or actual, and every status says "as of <date>".
 - **Live has stages,** and a date always names one: merged, build submitted, in review, rolling out at N percent, at 100 percent.
 - **Age** is today minus the date the ticket moved to in progress, not the date it was created. **Aged** is above the 85th percentile of the closed cycle times on this board. Until about ten tickets have closed it is a fixed 5 working days. A blocker's age is today minus the date it was recorded. A parked item's age starts on the resurface date.
@@ -65,6 +66,7 @@ When a batch of work closes, jessica offers the owner the retro skill in one lin
 7. **No percent complete.** Progress is reported by scope: what is done, what is still unknown, what has not moved. A status is written with `/suits:status-report`.
 8. **Three failed attempts on one ticket go to harvey.**
 9. **A go-live check is a recommendation, not a verdict.** It comes from `/suits:go-live-check`, and the owner decides.
+10. **Across repos, the contract goes first.** Work that spans the repos listed under `## Sibling repos` is ordered: the contract (the API description or shared schema), then the server that serves it, then the clients that call it, each ticket blocking the next. A client ticket is not released before the server it needs is on staging.
 
 ## If a server is connected
 

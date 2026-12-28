@@ -1,4 +1,4 @@
-// The slides tool: donna builds the deck, harvey's pitching sets the structure, and the deck goes through
+// The slides tool: donna builds the deck from a pitch structure the owner approved, and the deck goes through
 // the same document checks as her PDFs by being called, not copied.
 // The built-deck tests need headless Chrome and poppler; they skip when either is missing.
 //
@@ -87,7 +87,7 @@ describe("the slides tool", () => {
     assert.match(skill, /<mark class="unverified">/);
     assert.doesNotMatch(skill, /span\.unverified/);
     assert.doesNotMatch(skill, /run `\/suits:pitching`/);
-    assert.match(skill, /for a pitch it comes from harvey/);
+    assert.match(skill, /for a pitch it comes from donna and the owner/);
   });
 
   test("it leaves donna's secretary files alone", () => {
@@ -110,17 +110,18 @@ describe("donna and the slides tool", () => {
     assert.match(when, /harvey/);
   });
 
-  test("the hand-off table says harvey passes the pitch structure and donna builds the deck", () => {
+  test("donna sets the pitch structure with the owner and does not change it once approved", () => {
     const handoff = donna.split("## Working with harvey")[1].split("\n## ")[0];
-    assert.match(handoff, /\| harvey \| donna \|[^|]*pitch structure/);
+    assert.match(handoff, /Pitches and negotiations are donna's/);
     assert.match(handoff, /does not (change|rewrite)/i);
+    assert.match(donna.split("## When to call")[1].split("## Hard rules")[0], /\| `\/suits:pitching` \| the task is a pitch/);
   });
 
-  test("a finished deck goes to the owner, and to harvey only when a point will not fit on a slide", () => {
+  test("a finished deck goes to the owner, who decides when a point will not fit on a slide", () => {
     const handoff = donna.split("## Working with harvey")[1].split("\n## ")[0];
     assert.doesNotMatch(handoff, /harvey, then the owner/);
     assert.match(handoff, /\| donna's finished deck \| the owner \|/);
-    assert.match(handoff, /only when a point will not fit/i);
+    assert.match(handoff, /point that will not fit on a slide goes back to the owner/i);
   });
 
   test("a hard rule keeps the deck to the structure and the owner's facts", () => {

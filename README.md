@@ -184,7 +184,7 @@ Each tool is its own skill. It is never copied into a character, so improving a 
 - `status-report`: called by jessica.
 - `stocktake`: called by mike.
 - `tdd`: called by associates.
-- `test-kitchen`: called by mike.
+- `test-kitchen`: called by mike, rachel.
 - `to-spec`: called by jessica.
 - `to-tickets`: called by jessica.
 

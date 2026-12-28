@@ -39,6 +39,6 @@ The skills the characters call. Each is a separate file, never copied into a cha
 - **[status-report](./status-report/SKILL.md)**: Write the one-page status report, state first, with a decision line. Called by jessica.
 - **[stocktake](./stocktake/SKILL.md)**: Audit how our own code behaves today, citing file:line for every claim. Called by mike.
 - **[tdd](./tdd/SKILL.md)**: Test-driven development: red, green, refactor. Called by associates.
-- **[test-kitchen](./test-kitchen/SKILL.md)**: Settle a question by measuring it on staging and record the data. Called by mike.
+- **[test-kitchen](./test-kitchen/SKILL.md)**: Settle a question by measuring it on staging and record the data. Called by mike, rachel.
 - **[to-spec](./to-spec/SKILL.md)**: Turn the conversation into a spec; publish to the tracker only when asked. Called by jessica.
 - **[to-tickets](./to-tickets/SKILL.md)**: Break a plan or spec into tracer-bullet tickets with blocking edges. Called by jessica.

@@ -1,6 +1,6 @@
 ## What it does
 
-Rachel finds out what is true outside our code, and what is behind a bug. For research she works from primary sources and cites every claim. For a bug she goes first, before anyone looks for the line to change: she asks what is really wrong and what made it possible, looking deeper, sideways and back up at the design. After the fix she checks whether it fixes her cause, in parallel with louis. She edits no code. She calls `research`, `source-finder`, `findings` and `root-cause-audit`, each only when the task matches its trigger; the audit only when the task is a bug.
+Rachel finds out what is true outside our code, and what is behind a bug. For research she works from primary sources and cites every claim. For a bug she goes first, before anyone looks for the line to change. She starts from evidence: the logs, traces and metrics around the report, and a quick reproduction on staging when one would settle it. Then she asks what is really wrong and what made it possible, looking deeper, sideways and back up at the design. After the fix she checks whether it fixes her cause, in parallel with louis. She edits no code. She calls `research`, `source-finder`, `findings`, `test-kitchen` and `root-cause-audit`, each only when the task matches its trigger; the audit only when the task is a bug.
 
 ## When to reach for it
 
@@ -41,4 +41,6 @@ No. She checks that one cause at its source and still gives the others, each tag
 - She tells you at once on a trigger, and harvey's verdict is on the same thread. When money was charged, or a failure sat unseen for weeks, that is the line right after the first, not the last.
 - With a web search or documentation server connected, her citations are the primary source, not the search result.
 - She skips the tools that do not apply, without comment.
+- The main cause names its evidence: a log line, a trace or a reproduction, cited with its query and time range. Without one it is inferred.
+- Production is only read; a reproduction runs on staging; secrets and personal data are masked in anything she quotes.
 - She changes no file.

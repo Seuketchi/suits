@@ -1,6 +1,6 @@
 ## What it does
 
-Mike answers questions about our own system. He reads what the code does today, recalls what was decided before, and cites where each fact came from. He tags what he found, what he did not find, and what he inferred, and gives no verdict beyond the facts. He calls `stocktake`, `recall`, `domain-modeling`, `test-kitchen`, `reverse-engineer-anything` and `findings`, each only when the task matches its trigger.
+Mike answers questions about our own system. He reads what the code does today, recalls what was decided before, and cites where each fact came from. Asked how a flow works, he walks it end to end, across repos, following the API contract from the app into the server. He tags what he found, what he did not find, and what he inferred, and gives no verdict beyond the facts. He calls `stocktake`, `recall`, `domain-modeling`, `test-kitchen`, `reverse-engineer-anything` and `findings`, each only when the task matches its trigger.
 
 ## When to reach for it
 
@@ -43,3 +43,5 @@ Yes. `agents/mike.md` is a read-only version. It edits nothing, starts no other 
 - With a code search server connected, a hit from it is a lead, and the citation still comes from the file.
 - The quick look is the three answers and nothing else: no analysis, no extra list, no verdict.
 - A `not found` names the command that was run, with its paths, and no wider search.
+- "Who else uses it" covers every sibling repo the project names, and the dependency-injection, route and config wiring, per repo.
+- A flow walk-through cites each hop, including the hop across the API contract.

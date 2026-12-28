@@ -103,8 +103,26 @@ describe("associates", () => {
   test("the docs page's working-if says a skipped-test request still gets a test", () => {
     assert.match(section(doc, "It's working if"), /A request to skip the test still got a failing test first/);
   });
-  test("the hard rules run 1 to 12 in order", () => {
+  test("the hard rules run 1 to 14 in order", () => {
     const nums = [...skill.matchAll(/^(\d+)\. \*\*/gm)].map((m) => Number(m[1]));
-    assert.deepEqual(nums, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    assert.deepEqual(nums, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  });
+});
+
+describe("associates build the house way", () => {
+  const skill = readFileSync("skills/characters/associates/SKILL.md", "utf8");
+  const rule = (n) => (skill.split(/^## /m).find((s) => s.startsWith("Hard rules")) ?? "").match(new RegExp(`^${n}\\. [^\\n]*`, "m"))?.[0] ?? "";
+  test("they follow an existing pattern, the tech lead's when one is named, and cite it", () => {
+    assert.match(rule(13), /\*\*Build the house way\.\*\*/);
+    assert.match(rule(13), /names a tech lead, how their recent commits do it/);
+    assert.match(rule(13), /cite it by `file:line`/);
+    assert.match(skill, /`pattern followed: <file:line>`/);
+  });
+  test("they check the pinned library version and its docs before using an API", () => {
+    assert.match(rule(14), /\*\*Check the version before the API\.\*\*/);
+    assert.match(rule(14), /Never an API from memory/);
+  });
+  test("the commit's first line follows the repo's own convention", () => {
+    assert.match(rule(9), /follows the repo's own commit convention/);
   });
 });

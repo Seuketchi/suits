@@ -22,8 +22,8 @@ The skills the characters call. Each is a separate file, never copied into a cha
 - **[judge](./judge/SKILL.md)**: Ask Jev (TypeSafe's model) one small typed question and take its answer only when it is confident; otherwise decide as before. Called by donna, louis, rachel.
 - **[money-check](./money-check/SKILL.md)**: A ten-item check on amounts, fees, limits, rates, rounding, currency and balances in a diff or spec. Called by louis.
 - **[morning-brief](./morning-brief/SKILL.md)**: A private daily brief of what is assigned and what needs review, with pending reviews only the owner can see. Called by donna.
-- **[negotiation-prep](./negotiation-prep/SKILL.md)**: Prepare a negotiation as five rows: interests, alternatives, walk-away point and authority. Called by harvey.
-- **[pitching](./pitching/SKILL.md)**: Structure, write and review a pitch for the audience in the room. Called by harvey.
+- **[negotiation-prep](./negotiation-prep/SKILL.md)**: Prepare a negotiation as five rows: interests, alternatives, walk-away point and authority. Called by donna.
+- **[pitching](./pitching/SKILL.md)**: Structure, write and review a pitch for the audience in the room. Called by donna.
 - **[pr](./pr/SKILL.md)**: Write a pull request body: a summary view, evidence, and how hard it is to undo. Called by donna.
 - **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question. Called by associates.
 - **[raid-log](./raid-log/SKILL.md)**: Keep the risk log of risks, assumptions, issues and dependencies in one row shape. Called by jessica.

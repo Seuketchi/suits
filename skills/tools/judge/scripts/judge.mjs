@@ -43,7 +43,7 @@ export const QUESTIONS = {
     },
     options: {
       donna: option(
-        "Writing for the owner: a document, an email, a brief, minutes, a deck from a structure already set, a pull request body, a short reply to a teammate, a reminder or tickler, triage of open pull requests",
+        "Writing for the owner: a document, an email, a brief, minutes, a pitch structure and its deck, negotiation prep, a pull request body, a short reply to a teammate, a reminder or tickler, triage of open pull requests",
         "deciding whether to build, research, reviewing code",
         "draft a proposal; write the minutes of today's meeting; reply to my teammate in the thread",
       ),
@@ -58,9 +58,9 @@ export const QUESTIONS = {
         "how does our retry logic work; what calls this function; why did we pick SQLite",
       ),
       harvey: option(
-        "Whether to build and on what budget, a pitch or its structure, a negotiation, a call on scope, money or a rule",
-        "planning decided work into tickets; writing the deck itself",
-        "should we build offline mode; structure my pitch for demo day; can we take this client's terms",
+        "Whether and how to build and on what budget, a design or \"how should we\" question about code, the standard way to do something, a call on scope, money or a rule",
+        "planning decided work into tickets; a pitch or a negotiation",
+        "should we build offline mode; how should we store sessions; what is the standard way to retry a payment call",
       ),
       jessica: option(
         "A plan for decided work, tickets, a status, risks, whether a release is ready",

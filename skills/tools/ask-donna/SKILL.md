@@ -23,11 +23,11 @@ Name only skills that ship in this plugin, each as `/suits:<name>`. Before sayin
 
 | The situation | Owner | Type |
 | --- | --- | --- |
-| A document, email, brief, minutes, a deck from a set structure, a pull request body, a short reply to a teammate | `donna` | `/suits:donna <the ask>` |
+| A document, email, brief, minutes, a pitch structure and its deck, negotiation prep, a pull request body, a short reply to a teammate | `donna` | `/suits:donna <the ask>` |
 | An outside fact, sources for a claim, a literature question | `rachel` | `/suits:rachel <the question>` |
 | Something broken, failing, wrong or slow | `rachel`, first | `/suits:rachel <what is wrong>`, then the fix goes to `associates` |
 | What our own code does, why it is the way it is, what a change touches | `mike` | `/suits:mike <the question>` |
-| Whether to build, the budget, a pitch or its structure, a negotiation, a scope or money call | `harvey` | `/suits:harvey <the decision>` |
+| Whether and how to build, a design or "how should we" question, the standard way to do something, the budget, a scope or money call | `harvey` | `/suits:harvey <the decision>` |
 | A plan, tickets, status, risks, a release's readiness | `jessica` | `/suits:jessica <the work>` |
 | A diff or pull request to check, or a done test to write | `louis` | `/suits:louis <the change>` |
 | A decided ticket to build, with its done test | `associates` | `/suits:associates <the ticket>` |

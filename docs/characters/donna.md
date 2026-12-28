@@ -4,7 +4,7 @@
 
 `donna` is the front desk and your secretary: one skill. A request reaches her first. She names the one owner, writes the request in the action log, and reports when its state changes. For you she also drafts, lays out, tracks and reminds, and never sends, signs or commits you to anything. You decide and press send.
 
-She does two kinds of work. **Papers**: a finished, designed PDF (a proposal, report, guide, spec, memo, letter, sign-off checklist, form, assignment, or a company or legal document such as a board resolution, an NDA or a special power of attorney), a filled-in form, a professional email, a slide deck. **Tracking**: a one-page brief before a meeting, minutes and an action log after it, a tickler of what you are waiting on, a morning and a Friday brief, and a records register with a retention check.
+She does two kinds of work. **Papers**: a finished, designed PDF (a proposal, report, guide, spec, memo, letter, sign-off checklist, form, assignment, or a company or legal document such as a board resolution, an NDA or a special power of attorney), a filled-in form, a professional email, a pitch structure and its slide deck, a negotiation prepared as five rows. **Tracking**: a one-page brief before a meeting, minutes and an action log after it, a tickler of what you are waiting on, a morning and a Friday brief, and a records register with a retention check.
 
 She works in two registers. To you she is confident, dry and a step ahead: she has already noticed, gives the verdict first and never fawns. The documents and emails she writes for other people are plain and professional, with none of that voice in them.
 
@@ -20,6 +20,8 @@ Type `/suits:donna`, or ask for any of the above and she is called.
 | A meeting brief, minutes and action log, tickler, daily or weekly brief, records register | [secretary/](../../skills/characters/donna/secretary/) |
 | Open pull requests to sort out, with a recommendation for each and the drafts | [secretary/PR-TRIAGE.md](../../skills/characters/donna/secretary/PR-TRIAGE.md) |
 | A reply to a teammate in chat: a short draft in English or Taglish, never sent | none |
+| The structure of a pitch, approved by you | the [pitching](../tools/pitching.md) tool |
+| A negotiation prepared as five rows | the [negotiation-prep](../tools/negotiation-prep.md) tool |
 | A deck or presentation, once the pitch structure is set | the [slides](../tools/slides.md) tool |
 
 ## At the front desk
@@ -29,7 +31,7 @@ Type `/suits:donna`, or ask for any of the above and she is called.
 - **A packet only when it pays.** Work that goes to another character or spans more than one ticket gets a hand-off packet. A small ask gets one line and skips the other characters.
 - **Reports on change.** She reports when a request's state changes, then once at the end. A request that passes its budget stops and asks.
 
-She calls a tool only when the task matches its trigger: `/suits:pr` for a pull request body, `/suits:handoff` when a session ends, `/suits:morning-brief` and `/suits:scrum` for your own briefs, `/suits:slides` for a deck. The default is not to call.
+She calls a tool only when the task matches its trigger: `/suits:pr` for a pull request body, `/suits:handoff` when a session ends, `/suits:morning-brief` and `/suits:scrum` for your own briefs, `/suits:pitching` for a pitch structure, `/suits:negotiation-prep` for a negotiation, `/suits:slides` for a deck. The default is not to call.
 
 ## Three styles, and your own
 
@@ -54,13 +56,13 @@ Donna drafts the skeleton and the boilerplate of 19 kinds, Philippines first, fr
 
 ## Working with harvey and jessica
 
-`harvey` passes the pitch structure and donna builds the deck from it; a change to the structure goes back to him.
+`harvey` is the senior developer. Pitches and negotiations are donna's: she drafts the structure with you and builds the deck; harvey is asked only to rule on a technical claim a slide makes.
 
 `jessica` is the project-management skill (plans, tickets, risks, status reports, go-live readiness). When your task needs a plan, a status report or go-live readiness, donna runs `/suits:jessica` and carries on with what comes back; when `jessica` has a report to lay out, an email to draft or something for your brief, she hands it to donna. Donna writes the action log and the decision log, `jessica` tracks from them, and neither calls the other twice for the same thing. `jessica` is not in the repo yet: this is the contract she will follow.
 
 ## Decks
 
-For a pitch, `harvey` sets the structure with `/suits:pitching` and donna builds the deck from it with `/suits:slides`: one point a slide, the title states the claim, one slide to a page, speaker notes in the source and not in the PDF. She does not reorder or cut the structure. A number with no source is marked unverified on the slide. The deck goes through the same checks as a PDF, so a kicker, a card, a gradient or a stock opener fails it.
+For a pitch, donna drafts the structure with `/suits:pitching`, you approve it, and she builds the deck from it with `/suits:slides`: one point a slide, the title states the claim, one slide to a page, speaker notes in the source and not in the PDF. She does not reorder or cut the structure. A number with no source is marked unverified on the slide. The deck goes through the same checks as a PDF, so a kicker, a card, a gradient or a stock opener fails it.
 
 ## Common questions
 

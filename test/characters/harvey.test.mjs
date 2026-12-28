@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const skill = readFileSync("skills/characters/harvey/SKILL.md", "utf8");
+const donna = readFileSync("skills/characters/donna/SKILL.md", "utf8");
 const prep = existsSync("skills/tools/negotiation-prep/SKILL.md") ? readFileSync("skills/tools/negotiation-prep/SKILL.md", "utf8") : "";
 const section = (source, title) => source.split(/^## /m).find((s) => s.startsWith(title)) ?? "";
 
@@ -70,13 +71,9 @@ describe("harvey", () => {
     test("anything above his authority goes to the owner", () => {
       assert.match(prep, /^Authority: .*above .*owner/m);
     });
-    test("harvey calls it only when a negotiation is the task", () => {
-      const rows = section(skill, "When to call");
-      assert.match(rows, /^\| `\/suits:negotiation-prep` \| a negotiation .*is the task/m);
-    });
-    test("the hand-off table and hard rules name it", () => {
-      assert.match(section(skill, "Working with the others"), /negotiation-prep/);
-      assert.match(section(skill, "Hard rules"), /negotiation-prep.*owner/s);
+    test("donna calls it only when a negotiation is the task, and harvey no longer does", () => {
+      assert.match(section(donna, "When to call"), /^\| `\/suits:negotiation-prep` \| a negotiation .*is the task/m);
+      assert.doesNotMatch(skill, /negotiation-prep|\/suits:pitching/);
     });
     test("it is wired in: plugin, bucket README and docs page", () => {
       assert.match(readFileSync(".claude-plugin/plugin.json", "utf8"), /"\.\/skills\/tools\/negotiation-prep"/);
@@ -85,6 +82,42 @@ describe("harvey", () => {
       for (const title of ["What it does", "When to reach for it", "Common questions", "It's working if"]) {
         assert.match(page, new RegExp(`^## ${title}$`, "m"));
       }
+    });
+  });
+
+  describe("the senior developer", () => {
+    const how = section(skill, "How he judges");
+    test("reads the code first and cites it by file:line, or marks claims assumed", () => {
+      assert.match(how, /^1\. \*\*Read the code\.\*\*/m);
+      assert.match(how, /`file:line`/);
+      assert.match(how, /`assumed`/);
+      assert.match(section(skill, "Hard rules"), /A call on code he has not opened is a guess/);
+    });
+    test("names the standard before choosing, and a departure says why", () => {
+      assert.match(how, /^2\. \*\*Name the standard\.\*\*/m);
+      assert.match(skill, /^Standard: /m);
+      assert.match(skill, /^Read: /m);
+      const table = section(skill, "Standards he starts from");
+      for (const s of ["OWASP", "OpenID Connect", "idempotency keys", "ISO 4217", "ISO 8601", "semantic versioning", "WCAG 2.2"]) assert.match(table, new RegExp(s));
+      assert.match(table, /project's own rules win/);
+    });
+    test("reads the named tech lead's commits as the house standard, which wins over the table but not over security", () => {
+      assert.match(how, /names a tech lead, read their recent commits/);
+      assert.match(how, /git log --author=/);
+      assert.match(how, /wins over the table unless it breaks a security rule/);
+    });
+    test("looks up what he is not sure of at the primary source, cites it, and hands rachel what it does not settle", () => {
+      assert.match(how, /^3\. \*\*Look it up when unsure\.\*\*/m);
+      assert.match(how, /primary source/);
+      assert.match(how, /Never from memory/);
+      assert.match(how, /cites the link/);
+      assert.match(how, /`needs more` and rachel digs/);
+    });
+    test("runs senior on every change to code", () => {
+      assert.match(section(skill, "When to call"), /^\| `\/suits:senior` \| the request touches code/m);
+    });
+    test("the hand-over cites what the call rests on", () => {
+      assert.match(section(skill, "Hand over"), /`file:line` or the source/);
     });
   });
 });

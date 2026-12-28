@@ -9,7 +9,7 @@ Build the deck. Do not decide what it says: the structure comes from `/suits:pit
 
 ## Before the first slide
 
-1. **Get the structure.** The points to keep, the order of the slides, the ask. With none, stop and ask for it; for a pitch it comes from harvey. Do not write a story the owner has not seen.
+1. **Get the structure.** The points to keep, the order of the slides, the ask. With none, stop and ask for it; for a pitch it comes from donna and the owner, through `/suits:pitching`. Do not write a story the owner has not seen.
 2. **Get the facts.** Every number, quote and name on a slide comes from the owner or from a source you can name. One you cannot confirm goes on the slide marked `unverified` (`<mark class="unverified">` around it in the source, a flat highlight on the slide) and in the hand-over, never as plain fact. Never invent traction, a market size or a quote to fill a slide.
 3. **Look for a design.** The owner's example, then the project's tokens, fonts and logo, then the plain default in `slides.css`. A project's own design always wins: link its tokens before `slides.css` and the deck takes them.
 4. **Copy `slides.css` and `deck.html` beside the new deck** and edit the copy. `deck.html` shows each kind of slide once: the title slide, a claim with its support, two columns, a demo, one large number, a labelled-rows slide for the ask, and a closing slide.

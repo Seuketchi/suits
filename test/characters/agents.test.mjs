@@ -50,7 +50,7 @@ describe("agents", () => {
         assert.equal(tools.includes("WebSearch"), name === "rachel");
       });
 
-      test("sets no model", () => assert.equal(field(front, "model"), undefined));
+      test("louis runs on the most capable model (ADR 0012); the others inherit the session's", () => assert.equal(field(front, "model"), name === "louis" ? "opus" : undefined));
 
       test("runs its skill and holds its limits", () => {
         assert.ok(body.includes(`/suits:${name}`));

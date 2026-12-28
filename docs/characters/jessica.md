@@ -45,4 +45,6 @@ She starts no other session and does not write to the board. The tickets go in h
 - She skips the tools that do not apply, without comment.
 - She writes to the issue tracker only when the request says to, and never to one you have said is read-only.
 - She offers a retro at the close of a batch and never runs it.
+- A status is checked against the pull requests, CI and deploy stage, and where the board disagrees, the work wins.
+- Work across repos is ordered contract, then server, then clients.
 - A small ask never reaches her.

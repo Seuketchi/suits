@@ -211,3 +211,18 @@ describe("jessica's hand-over opening when she works alone", () => {
     assert.match(handOver, /the character the next step is for/);
   });
 });
+
+describe("jessica reads the work and orders across repos", () => {
+  const skill = readFileSync("skills/characters/jessica/SKILL.md", "utf8");
+  test("state is read from the pull request, CI and deploy stage, and the work wins over the board", () => {
+    assert.match(skill, /\*\*State is read from the work, not only the board\.\*\*/);
+    assert.match(skill, /`gh pr checks`/);
+    assert.match(skill, /the work wins/);
+  });
+  test("cross-repo work goes contract, then server, then clients", () => {
+    const rule = (skill.split(/^## /m).find((s) => s.startsWith("Hard rules")) ?? "").match(/^10\. [^\n]*/m)?.[0] ?? "";
+    assert.match(rule, /the contract goes first/);
+    assert.match(rule, /then the server that serves it, then the clients that call it/);
+    assert.match(rule, /not released before the server it needs is on staging/);
+  });
+});

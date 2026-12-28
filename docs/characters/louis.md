@@ -42,5 +42,8 @@ No. He runs the review skill in its one-pass mode: Standards, then Spec, both hi
 - A diff that touches untrusted input or a trust boundary gets `/suits:security-review`, and a finding in it cites a rule, spec line or CWE id.
 - A diff that touches none of those gets no security pass.
 - He skips the tools that do not apply, without comment.
+- He reads the project's `REVIEW.md`, `CLAUDE.md` and `CONTEXT.md` first, and cites those rules.
+- He runs the tests, analyzer and build, or reads the pull request's CI, and each run is under `Checked:` with its result. A pass with no tests run carries a condition.
+- A change to an API, contract or shared schema is checked in every sibling repo that uses it.
 - He edits nothing he reviews.
 - A merge with resolved conflicts gets one verdict per conflicted file (`both kept`, `ours lost` or `theirs lost`) from `git show --remerge-diff`, and a lost side is a BLOCKER citing its commit.

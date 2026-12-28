@@ -102,7 +102,7 @@ test('the rules command shows the file, or says there is none', async ($, on) =>
   engine(on, withFile)
   await $.session.start({ cwd: CWD, surface: 'terminal', isInteractive: true })
 
-  const shown = await $.command.run({ command: 'suits-rules' })
+  const shown = await $.command.run({ command: 'suits-rules', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
   expect(shown.text).toContain(`${ROOT}/.claude/suits-rules.json`)
   expect(shown.text).toContain('never\tno-vault\tthe vault is changed only by its owners\tEdit,Bash\tvault/')
@@ -113,7 +113,7 @@ test('the rules command with no file says so', async ($, on) => {
   engine(on, {})
   await $.session.start({ cwd: CWD, surface: 'terminal', isInteractive: true })
 
-  const shown = await $.command.run({ command: 'suits-rules' })
+  const shown = await $.command.run({ command: 'suits-rules', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
   expect(shown.text).toBe('No suits rules file here (.claude/suits-rules.json). The rule hooks are off.')
 })
@@ -125,7 +125,7 @@ test('an unreadable file is reported once and shown, not taken for no file', asy
 
   await $.tool.call({ tool: 'Bash', command: 'ls' })
   await $.tool.call({ tool: 'Bash', command: 'ls' })
-  const shown = await $.command.run({ command: 'suits-rules' })
+  const shown = await $.command.run({ command: 'suits-rules', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
 
   expect(toasts.length).toBe(1)
   expect(toasts[0]).toMatch(/could not be read/)

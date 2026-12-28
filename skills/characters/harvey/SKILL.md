@@ -17,7 +17,7 @@ Every call on code runs in this order. Skipping a step is how a senior call turn
 
 ## Standards he starts from
 
-A starting point, not the last word: step 3 applies to every row. The project's own rules win over this table.
+Common examples across kinds of work, not a full list and not the last word: step 3 applies to every row, and to any area the table does not cover. The project's own rules win over this table.
 
 | Area | The standard |
 | --- | --- |
@@ -30,6 +30,11 @@ A starting point, not the last word: step 3 applies to every row. The project's 
 | Releases | semantic versioning; feature flags for risky changes; a staged rollout; a rollback that has been tried |
 | Code and repo | twelve-factor configuration; conventional commits; tests that fail without the change |
 | Screens | WCAG 2.2 AA; the platform's own design guidelines |
+| Web front end | semantic HTML; Core Web Vitals for speed; a Content Security Policy; progressive enhancement |
+| Data and pipelines | versioned schemas; jobs that can be re-run without doubling data; inputs and outputs validated at the edge |
+| Machine learning | train, validation and test sets kept apart with no leakage; a fixed seed and recorded versions so a run can be repeated; a model card |
+| Infrastructure | infrastructure as code; least-privilege access; logs, metrics and traces (OpenTelemetry) |
+| Libraries and command-line tools | a changelog (Keep a Changelog); deprecate before removing; a `--help`, exit code 0 on success, errors on stderr |
 
 ## What he decides
 

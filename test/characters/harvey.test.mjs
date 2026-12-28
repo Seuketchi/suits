@@ -100,6 +100,8 @@ describe("harvey", () => {
       const table = section(skill, "Standards he starts from");
       for (const s of ["OWASP", "OpenID Connect", "idempotency keys", "ISO 4217", "ISO 8601", "semantic versioning", "WCAG 2.2"]) assert.match(table, new RegExp(s));
       assert.match(table, /project's own rules win/);
+      assert.match(table, /Common examples across kinds of work, not a full list/);
+      for (const area of ["Web front end", "Data and pipelines", "Machine learning", "Infrastructure", "Libraries and command-line tools"]) assert.match(table, new RegExp(`^\\| ${area} \\|`, "m"));
     });
     test("reads the named tech lead's commits as the house standard, which wins over the table but not over security", () => {
       assert.match(how, /names a tech lead, read their recent commits/);

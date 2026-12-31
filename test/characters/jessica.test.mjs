@@ -237,6 +237,8 @@ describe("jessica plans for speed", () => {
   test("the ETA counts the waiting, is a range until measured, and a later finish needs a yes", () => {
     for (const w of ["build queue", "reviews", "test runs", "approvals", "range", "`assumed`"]) assert.ok(step(1).includes(w), w);
     assert.match(step(1), /a later finish needs the owner's yes/);
+    assert.match(step(1), /real times of similar finished tickets/);
+    assert.match(step(1), /until ten similar tickets have finished/);
   });
   test("the usage limit is asked once at the start, and every merge needs its own yes", () => {
     assert.match(step(2), /usage limit at the start/);
@@ -251,11 +253,13 @@ describe("jessica plans for speed", () => {
     assert.match(step(7), /When in doubt it is `Checks: now`/);
   });
   test("a batch has a size limit and blocks the merge", () => {
-    assert.match(step(8), /At most five tickets or one hour of tests, whichever comes first/);
+    assert.match(step(8), /`\/suits:batch-run` picks the size, three tickets until/);
     assert.match(step(8), /blocks the merge to the main branch/);
   });
   test("one place is kept free for review", () => {
     assert.match(step(9), /the parallelism cap minus one, three at most/);
+    assert.match(step(9), /when two wait, no builder starts a new one/);
+    assert.match(step(9), /waited longer than the ETA allowed/);
   });
   test("she changes the plan alone only when nothing the owner decides changes, and never cuts tests", () => {
     assert.match(plan, /when the scope, the cost, the safety, the ETA and the `Checks: now` list stay the same/);
@@ -287,5 +291,22 @@ describe("the bug batch", () => {
     assert.match(change, /send the bug to rachel/);
     assert.match(change, /ship the rest/);
     assert.match(change, /Start with one/);
+  });
+});
+
+describe("the batch run", () => {
+  const batchRun = tool("batch-run");
+  test("the size follows the failure rate, starts at three, and stops where batching stops paying", () => {
+    const size = section(batchRun, "Pick the size");
+    for (const row of [/1 in 20[^|]*\| 5 \|/, /1 in 10[^|]*\| 4 \|/, /1 in 5[^|]*\| 3 \|/, /3 in 10[^|]*\| no batch/, /not known yet[^|]*\| 3 \|/]) assert.match(size, row);
+    assert.match(size, /time the start-up and the tests apart/);
+  });
+  test("a failed test is rerun once, alone, and a pass does not clear it", () => {
+    assert.match(section(batchRun, "Run it"), /Rerun a failed test once, alone/);
+    assert.match(section(batchRun, "Run it"), /it is not cleared/);
+  });
+  test("an unowned failure splits the batch, here and in a bug batch", () => {
+    assert.match(section(batchRun, "Run it"), /split the batch in two/);
+    assert.match(section(tool("bug-batch"), "Steps"), /split the batch in two/);
   });
 });

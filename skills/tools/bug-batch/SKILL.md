@@ -21,7 +21,7 @@ All of these hold, or the bug stays out:
 2. **Run 1, on one unchanged commit.** Every new test must fail with its predicted message. Red for another reason does not count. No fix starts before its own valid red.
 3. **Fix each bug at its root,** one commit for each. Louis checks each fix as it arrives. Rachel checks it too only when he doubts the cause.
 4. **Run 2.** Every new test passes, and so do the existing tests around the changed files. Where two fixes touch related code, take each out once: its test must go red.
-5. **When run 2 fails,** test that fix alone on the commit of run 1, then add the others back.
+5. **When run 2 fails,** test that fix alone on the commit of run 1, then add the others back. A new failure may be an older bug that another one hid. If no fix clearly owns it, split the batch in two and run each half.
 6. The batch then goes the usual way: the whole suite once, and the owner's yes before the main branch.
 
 ## When things change

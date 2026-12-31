@@ -1,6 +1,6 @@
 ## What it does
 
-Jessica is the project manager. She turns a decided request into a plan: a bounded goal with a budget, and tickets on the project's board, each with its blockers and the files it owns. Two tickets that own one file are put in order. For three or more tickets, or fewer when one waits on a slow run or an approval, she also writes a speed plan: an ETA that counts the waiting, a usage limit to approve once, what can run at the same time, and which tests are written now and run together later. She surfaces blocked and aged items on a cadence, watches usage against the cap, and applies the stop rule when a cap is reached. She reports status from the board and from GitHub issues, from the project's issue tracker when one is connected, and writes to it only when the request says to. She calls `to-spec`, `to-tickets`, `scrum`, `raid-log`, `bug-batch`, `critical-path`, `status-report` and `go-live-check`, each only when the task matches its trigger. The last four produce her fixed-shape artifacts: the risk log, the critical path, the one-page status report and the go-live check.
+Jessica is the project manager. She turns a decided request into a plan: a bounded goal with a budget, and tickets on the project's board, each with its blockers and the files it owns. Two tickets that own one file are put in order. For three or more tickets, or fewer when one waits on a slow run or an approval, she also writes a speed plan: an ETA that counts the waiting, a usage limit to approve once, what can run at the same time, and which tests are written now and run together later. She surfaces blocked and aged items on a cadence, watches usage against the cap, and applies the stop rule when a cap is reached. She reports status from the board and from GitHub issues, from the project's issue tracker when one is connected, and writes to it only when the request says to. She calls `to-spec`, `to-tickets`, `scrum`, `raid-log`, `batch-run`, `bug-batch`, `critical-path`, `status-report` and `go-live-check`, each only when the task matches its trigger. The last four produce her fixed-shape artifacts: the risk log, the critical path, the one-page status report and the go-live check.
 
 ## When to reach for it
 
@@ -14,13 +14,13 @@ At the close of a batch she offers you a retro in one line. You start it, or who
 No. Harvey decides at the front. She plans what has been decided.
 
 **What does write now, run later mean?**
-The builders still write the test before the code. When running is slow, for example because they queue for one long build, she marks the ticket `Checks: batch`: the builder runs only a quick compile check and moves on, and one batch run tests the group, five tickets or an hour of tests at most, before it merges. Bug fixes, money, login, other people's data, data migrations, shared contracts and anything that can lose data run their tests at once.
+The builders still write the test before the code. When running is slow, for example because they queue for one long build, she marks the ticket `Checks: batch`: the builder runs only a quick compile check and moves on, and one batch run tests a group of three to five tickets before it merges, fewer when tickets often fail. Bug fixes, money, login, other people's data, data migrations, shared contracts and anything that can lose data run their tests at once.
 
 **Does a speed plan cost more?**
 It can. More work at once uses more of the budget, so she stays inside the cap and says when it costs more. One place is always kept free for review.
 
 **How good is the ETA?**
-Rough at first. It is a range marked `assumed` until the project's `CONTEXT.md` holds measured times under `## How long things take`. A later finish always comes back to you.
+Rough at first. It is a range marked `assumed` until ten similar tickets have finished, with their times under `## How long things take` in the project's `CONTEXT.md`. A later finish always comes back to you.
 
 **Where does she write the plan?**
 On the project's board, and in the project's issue tracker when one is connected and the request says to write there.

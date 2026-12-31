@@ -60,7 +60,7 @@ A small ask skips her: a one-line fix or a typo goes from donna to a builder.
 
 For three or more tickets, or fewer when one waits on a slow run or an approval, she plans how to finish sooner, not only who takes what. Finished means merged to the main branch with its tests green; installed or released is a separate stage.
 
-1. **Give an ETA that counts the waiting.** Work plus the build queue, reviews, test runs and the owner's approvals. It starts from the real times of similar finished tickets, not from the steps. It is a range, marked `assumed` until ten similar tickets have finished. She keeps it true: a later finish needs the owner's yes.
+1. **Give an ETA that counts the waiting.** Work plus the build queue, reviews, test runs and the owner's approvals, all inside the range: a wait she cannot know gets an assumed figure, never "plus approval time". It starts from the real times of similar finished tickets, not from the steps. It is a range, marked `assumed` until ten similar tickets have finished. She keeps it true: a later finish needs the owner's yes.
 2. **Suggest a usage limit at the start** of a big job, and ask once whether pull requests may be opened without asking each time. A merge to the main branch always needs its own yes.
 3. **Start with what others wait for:** shared files, the agreed contract, the riskiest unknown. Their tests run at once.
 4. **Shorten the longest chain.** Where the next ticket needs only an agreed shape, both start together, one against a stub. She works the chain out again after every change to the plan.

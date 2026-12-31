@@ -226,3 +226,66 @@ describe("jessica reads the work and orders across repos", () => {
     assert.match(rule, /not released before the server it needs is on staging/);
   });
 });
+
+describe("jessica plans for speed", () => {
+  const plan = section(skill, "The speed plan");
+  const step = (n) => plan.match(new RegExp(`^${n}\\. [^\\n]*`, "m"))?.[0] ?? "";
+  test("small jobs skip it unless one waits on a slow run or an approval", () => {
+    assert.match(plan, /^For three or more tickets, or fewer when one waits on a slow run or an approval/m);
+    assert.doesNotMatch(skill, /two or more tickets/);
+  });
+  test("the ETA counts the waiting, is a range until measured, and a later finish needs a yes", () => {
+    for (const w of ["build queue", "reviews", "test runs", "approvals", "range", "`assumed`"]) assert.ok(step(1).includes(w), w);
+    assert.match(step(1), /a later finish needs the owner's yes/);
+  });
+  test("the usage limit is asked once at the start, and every merge needs its own yes", () => {
+    assert.match(step(2), /usage limit at the start/);
+    assert.match(step(2), /merge to the main branch always needs its own yes/);
+  });
+  test("a batch ticket is still test-first, and only running moves", () => {
+    assert.match(step(6), /Both are test-first: the test is written before its code/);
+    assert.match(step(6), /when the tests take seconds, it is `Checks: now`/);
+  });
+  test("risky work never waits for the batch, and doubt means now", () => {
+    for (const w of ["bug fix", "money", "login or permissions", "other people's data", "data migration", "contract", "delete or lose data"]) assert.ok(step(7).includes(w), w);
+    assert.match(step(7), /When in doubt it is `Checks: now`/);
+  });
+  test("a batch has a size limit and blocks the merge", () => {
+    assert.match(step(8), /At most five tickets or one hour of tests, whichever comes first/);
+    assert.match(step(8), /blocks the merge to the main branch/);
+  });
+  test("one place is kept free for review", () => {
+    assert.match(step(9), /the parallelism cap minus one, three at most/);
+  });
+  test("she changes the plan alone only when nothing the owner decides changes, and never cuts tests", () => {
+    assert.match(plan, /when the scope, the cost, the safety, the ETA and the `Checks: now` list stay the same/);
+    assert.match(plan, /never of tests or safety work/);
+  });
+  test("limits and measured times have a home in the project", () => {
+    assert.match(plan, /`CONTEXT\.md`[^\n]*`## How long things take`/);
+    assert.match(plan, /`not measured`/);
+  });
+  test("server and clients may be built together once the contract is agreed", () => {
+    assert.match(section(skill, "Hard rules").match(/^10\. [^\n]*/m)?.[0] ?? "", /built at the same time, the clients against a stub/);
+  });
+});
+
+describe("the bug batch", () => {
+  const batch = tool("bug-batch");
+  test("only proven, repeatable, separate and safe bugs join", () => {
+    const joins = section(batch, "Which bugs may join");
+    for (const w of ["`found`", "same way every time", "no design choice", "no other builder owns its files", "money", "lose data"]) assert.ok(joins.includes(w), w);
+  });
+  test("every test fails for its predicted reason before a fix, and each bug has one commit", () => {
+    const steps = section(batch, "Steps");
+    assert.match(steps, /must fail with its predicted message/);
+    assert.match(steps, /No fix starts before its own valid red/);
+    assert.match(steps, /one commit for each/);
+  });
+  test("a wrong cause and a stuck bug leave the batch, and it starts with one builder", () => {
+    const change = section(batch, "When things change");
+    assert.match(change, /send the bug to rachel/);
+    assert.match(change, /ship the rest/);
+    assert.match(change, /Start with one/);
+  });
+});

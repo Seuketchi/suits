@@ -126,3 +126,21 @@ describe("associates build the house way", () => {
     assert.match(rule(9), /follows the repo's own commit convention/);
   });
 });
+
+describe("associates on a ticket marked Checks: batch", () => {
+  test("the test is still written first, and risky work cancels the mark", () => {
+    const rule1 = section(skill, "Hard rules").match(/^1\. [^\n]*/m)?.[0] ?? "";
+    assert.match(rule1, /`Checks: batch` the test is still written before its code/);
+    assert.match(rule1, /delete or lose data, the mark no longer holds: run the tests now/);
+  });
+  test("the hand-over lists the tests not run and does not say done", () => {
+    const hand = section(skill, "Hand over");
+    assert.match(hand, /`tests written, not run: /);
+    assert.match(hand, /`written, not tested`, not done/);
+  });
+  test("louis holds the merge until the batch run is green", () => {
+    const louis = readFileSync("skills/characters/louis/SKILL.md", "utf8");
+    assert.match(louis, /^11\. \*\*A test that has not run proves nothing yet/m);
+    assert.match(louis, /does not pass for merge to the main branch until its run is green/);
+  });
+});

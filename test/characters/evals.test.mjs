@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 // One case per character (louis, jessica, donna, mike, rachel, harvey, the associates), and three that check a rule across characters.
 const CHARACTER_CASES = ["louis-one-pass", "louis-security-review", "working-alone-handoff", "donna-front-desk", "mike-quick-look", "rachel-root-cause", "harvey-decision-line", "associates-test-first"];
-const OTHER_CASES = ["harvey-standard-first", "research-no-redelegation", "pr-triage-routes-to-donna", "helper-no-session"];
+const OTHER_CASES = ["harvey-standard-first", "jessica-speed-plan", "research-no-redelegation", "pr-triage-routes-to-donna", "helper-no-session"];
 // Trigger cases ask in plain words, with no slash command, and check which skill the model picks (or that it picks none).
 const TRIGGER_CASES = ["trigger-donna", "trigger-jessica", "trigger-louis", "trigger-louis-loads-tools", "trigger-louis-loads-tools-skill-wording", "trigger-mike", "trigger-rachel", "trigger-none-copy-typo", "trigger-none-js-question", "trigger-none-no-diff", "trigger-none-unit-convert"];
 const CASES = [...CHARACTER_CASES, ...OTHER_CASES];

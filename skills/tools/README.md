@@ -9,6 +9,7 @@ The skills the characters call. Each is a separate file, never copied into a cha
 
 ## Model-invoked
 
+- **[bug-batch](./bug-batch/SKILL.md)**: Fix three or more separate bugs, each with a proven cause, with two shared test runs instead of two for each bug. Called by jessica.
 - **[code-review](./code-review/SKILL.md)**: Review the changes since a fixed point on two axes: repo standards and spec. Called by louis.
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared vocabulary for designing deep modules: interface, seam, depth. Called by harvey.
 - **[critical-path](./critical-path/SKILL.md)**: Work out the longest chain of blocked tickets and each ticket's float, from the blocker edges. Called by jessica.

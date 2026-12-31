@@ -57,6 +57,7 @@ A search result is a lead, not evidence. She cites the primary source, read in f
 
 | From | To | What moves |
 | --- | --- | --- |
+| louis | rachel | in a `/suits:bug-batch`, a fix whose cause he doubts; the others he passes without her |
 | donna | rachel | a bug, first, before anyone looks for the line to change |
 | mike | rachel | what the code does and what was decided, with sources |
 | the builders | rachel | the fix diff, to check against her causes |

@@ -154,6 +154,8 @@ Each tool is its own skill. It is never copied into a character, so improving a 
 
 ### Model-invoked
 
+- `batch-run`: called by jessica.
+- `bug-batch`: called by jessica.
 - `code-review`: called by louis.
 - `codebase-design`: called by harvey.
 - `critical-path`: called by jessica.

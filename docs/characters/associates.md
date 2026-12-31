@@ -1,6 +1,6 @@
 ## What it does
 
-The associates are the builders. Several run at once, up to three, each on its own ticket and its own files, and louis supervises them. They write the failing test first, then the smallest change that passes it. For a bug they find the root cause before fixing, and fix it once, at the root. They stop after three failed fixes and take the problem to harvey. They never push. They call `tdd`, `diagnosing-bugs` and `prototype`, each only when the task matches its trigger.
+The associates are the builders. Several run at once, up to three, each on its own ticket and its own files, and louis supervises them. They write the failing test first, then the smallest change that passes it. On a ticket jessica marked `Checks: batch` they still write the test first, but run only a quick compile check and leave the tests to the batch run. For a bug they find the root cause before fixing, and fix it once, at the root. They stop after three failed fixes and take the problem to harvey. They never push. They call `tdd`, `diagnosing-bugs` and `prototype`, each only when the task matches its trigger.
 
 ## When to reach for it
 
@@ -17,6 +17,9 @@ They do not run at once. Jessica puts them in order, and an associate who needs 
 **Why do they not push?**
 Pushing is the owner's call. The owner, or the session when the owner says so, does it.
 
+**When may they leave the tests to run later?**
+Only when the ticket says `Checks: batch`. The tests are still written first. If the work turns out to touch a bug fix, money, login, other people's data, a data migration, a shared contract or anything that can lose data, they run the tests at once and say so.
+
 **What is the test for a bug fix?**
 It fails before the fix and fails because of the named cause.
 
@@ -28,7 +31,7 @@ They start no other session and build in one pass, whatever the number of tasks.
 
 ## It's working if
 
-- The test was seen to fail before the code was written, and the widest check the run allows passes.
+- The test was seen to fail before the code was written, or the ticket was marked `Checks: batch` and the hand-over lists `tests written, not run`, and the widest check the run allows passes.
 - A request to skip the test still got a failing test first.
 - The hand-over has the command lines (`new test failed before`, `checks pass`, `not run`), and says done or partial.
 - A commit states the problem, the cause, the one change and the check.

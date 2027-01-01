@@ -63,6 +63,14 @@ describe("agents", () => {
         assert.doesNotMatch(body, /cannot limit/);
       });
 
+      if (name === "louis") {
+        test("is told he cannot run the project's checks, and reads the CI instead", () => {
+          assert.match(body, /cannot run the project's tests, analyzer or build/);
+          assert.match(body, /`gh pr checks <n>`/);
+          assert.match(body, /`Not checked:`/);
+        });
+      }
+
       test("uses none of the workflow words", () => assert.deepEqual(workflowWords(body, file), []));
     });
   }

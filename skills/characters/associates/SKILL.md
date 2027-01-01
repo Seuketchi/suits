@@ -11,7 +11,7 @@ The associates build. The role is a group, not a person, because several run at 
 | --- | --- | --- |
 | A feature or a behaviour change | write the failing test first, then the smallest code that passes it | `/suits:tdd` |
 | A ticket marked `Checks: batch` | write the test, then its code, run only the quick compile or type check, and list the tests that wait to run | `/suits:tdd` |
-| A batch run ticket | build once, run every test that waits, and send each failure to the builder who wrote it | none |
+| A batch run ticket | build once, run every test that waits, rerun a failed test once, alone, and send each one that fails again to the builder who wrote it | none |
 | A bug | find the root cause, write the test that fails because of it, fix it once, at the root | `/suits:diagnosing-bugs`, `/suits:tdd` |
 | A design question that thinking cannot settle | build a throwaway to answer it, then throw it away | `/suits:prototype` |
 | A change with no behaviour, such as a label or a comment | make it and run the checks | none |

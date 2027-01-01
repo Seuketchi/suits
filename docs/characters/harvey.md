@@ -12,7 +12,7 @@ Reach for harvey when the change is non-trivial (a feature, a refactor, a migrat
 Yes. A call on code he has not opened is a guess. He writes none of it: the builders do. With no repo in the session, he marks every claim about the code `assumed`.
 
 **How does he know what is standard?**
-His skill carries a short table of common standards across kinds of work: security and login, APIs, money, time, data, releases, screens, the web, data pipelines, machine learning, infrastructure, and libraries and command-line tools. It is a starting point, not a full list: for an area it does not cover, he looks the standard up. Each call names the standard and either follows it or says why not. The project's own rules win.
+His skill carries a short table of common standards across kinds of work: security and login, APIs, money, time, data, releases, screens, the web, data pipelines, machine learning, infrastructure, and libraries and command-line tools. It is a starting point, not a full list: for an area it does not cover, he looks the standard up. Each call names the standard and either follows it or says why not; a small call names it only when it departs from it. The project's own rules win.
 
 **Does he follow our tech lead?**
 Yes. When your project's `CONTEXT.md` names a tech lead, he reads that person's recent commits and reviews on the area before a design call. That is the house standard, and it wins over his table unless it breaks a security rule, which he flags to you.
@@ -38,10 +38,11 @@ He starts no other session, so the architecture survey is done in one pass by hi
 ## It's working if
 
 - His first line is the call, then one reason with the `file:line` or source it rests on.
-- Every design call names the standard way and follows it or says why not.
+- Every design call that is not a small one names the standard way and follows it or says why not.
 - A fact he was unsure of comes with a link to its primary source, not from memory.
 - He skips the tools that do not apply, without comment.
-- Every decision is a written line with the status quo as its first alternative, a cost, a budget with a unit, and a one-way or two-way door.
+- A small call (easy to undo, one ticket, no money, login, security or other people's data) is one line with its reason, a budget and a done test.
+- Every other decision is a block with the status quo as its first alternative, a cost, a budget with a unit, and a one-way or two-way door.
 - A call can be no, and not now carries a trigger to revisit.
 - A one-way door is named and agreed before work starts.
 - Three failed fixes on one problem come back to him instead of a fourth attempt.

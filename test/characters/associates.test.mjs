@@ -128,6 +128,11 @@ describe("associates build the house way", () => {
 });
 
 describe("associates on a ticket marked Checks: batch", () => {
+  test("a failed test in a batch run is rerun once, alone, before it is sent back, as batch-run says", () => {
+    assert.match(readFileSync("skills/characters/associates/SKILL.md", "utf8"), /^\| A batch run ticket \|[^\n]*rerun a failed test once, alone, and send each one that fails again/m);
+    assert.match(readFileSync("skills/tools/batch-run/SKILL.md", "utf8"), /Rerun a failed test once, alone,/);
+  });
+
   test("the test is still written first, and risky work cancels the mark", () => {
     const rule1 = section(skill, "Hard rules").match(/^1\. [^\n]*/m)?.[0] ?? "";
     assert.match(rule1, /`Checks: batch` the test is still written before its code/);

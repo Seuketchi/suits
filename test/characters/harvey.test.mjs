@@ -14,6 +14,14 @@ describe("harvey", () => {
       assert.match(skill, new RegExp(`^${label}: `, "m"), `missing "${label}:"`);
     }
   });
+  test("a small call is one line, and risky work never counts as small", () => {
+    const line = section(skill, "The decision line");
+    assert.match(line, /a small call as one line, every other call as one block/);
+    assert.match(line, /two-way door, fits in one ticket, and touches no money, login or permissions, security or other people's data/);
+    assert.match(line, /^Call: build\. .*Budget: \d+ \w+\. Done when: /m);
+    assert.match(section(skill, "Hand over"), /For a small call the line is the whole hand-over/);
+    assert.match(line, /turns out not to be small, the work stops and the block is written/);
+  });
   test("a call can be no, and not now needs a trigger", () => {
     assert.match(skill, /^Call: build \| build smaller \| not now \| no$/m);
     assert.match(skill, /Revisit: .*required for not now/);
